@@ -1,0 +1,532 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raga &amp; Riff Academy source code</title><style>body{margin:0 auto;max-width:1000px;padding:16px;font:16px/1.5 system-ui,sans-serif;background:#f7f6ef;color:#14261f}h1,h2{color:#0b5d45}a{color:#0b5d45}pre{background:#073f2f;color:#f7f6ef;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;tab-size:2}</style></head><body><h1>Raga &amp; Riff Academy: source code</h1><p><a href="#f0">index.html</a> | <a href="#f1">styles.css</a> | <a href="#f2">script.js</a> | <a href="#f3">tests/check.js</a></p>
+<h2 id="f0">index.html</h2><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Raga &amp;amp; Riff Academy&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Demonstration website for a fictional music academy: courses, batch schedule and trial enquiry form.&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=Young+Serif&amp;display=swap&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;wrap bar&quot;&gt;
+    &lt;a class=&quot;brand&quot; href=&quot;#home&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;&amp;#9834;&lt;/span&gt; Raga &amp;amp; Riff Academy&lt;/a&gt;
+    &lt;button class=&quot;menu-btn&quot; id=&quot;menu-btn&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nav&quot;&gt;Menu&lt;/button&gt;
+    &lt;nav id=&quot;nav&quot; aria-label=&quot;Main&quot;&gt;
+      &lt;a href=&quot;#home&quot;&gt;Home&lt;/a&gt;
+      &lt;a href=&quot;#classes&quot;&gt;Classes &amp;amp; schedule&lt;/a&gt;
+      &lt;a href=&quot;#enquiry&quot;&gt;Book a trial&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;div class=&quot;backdrop&quot; id=&quot;backdrop&quot; hidden&gt;&lt;/div&gt;
+
+&lt;main id=&quot;main&quot;&gt;
+  &lt;section class=&quot;hero&quot; id=&quot;home&quot; aria-labelledby=&quot;hero-title&quot;&gt;
+    &lt;div class=&quot;wrap hero-grid&quot;&gt;
+      &lt;div&gt;
+        &lt;h1 id=&quot;hero-title&quot;&gt;Structured music lessons, from first note to confident player&lt;/h1&gt;
+        &lt;p class=&quot;lead&quot;&gt;Classical vocal and instrumental training, guitar and piano foundations, and modern production and ear-training workshops for beginner and intermediate learners in Willowmere.&lt;/p&gt;
+        &lt;p class=&quot;actions&quot;&gt;
+          &lt;a class=&quot;btn btn-light&quot; href=&quot;#enquiry&quot;&gt;Book a free trial&lt;/a&gt;
+          &lt;a class=&quot;btn btn-line&quot; href=&quot;#classes&quot;&gt;View class schedule&lt;/a&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;svg class=&quot;art&quot; viewBox=&quot;0 0 360 260&quot; role=&quot;img&quot; aria-label=&quot;Sound wave with the notes Sa Re Ga Ma Pa&quot;&gt;
+        &lt;rect width=&quot;360&quot; height=&quot;260&quot; rx=&quot;24&quot; fill=&quot;#f7f6ef&quot;/&gt;
+        &lt;g fill=&quot;#0b5d45&quot;&gt;&lt;rect x=&quot;20&quot; y=&quot;101.0&quot; width=&quot;7&quot; height=&quot;18&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;33&quot; y=&quot;93.0&quot; width=&quot;7&quot; height=&quot;34&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;46&quot; y=&quot;81.0&quot; width=&quot;7&quot; height=&quot;58&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;59&quot; y=&quot;90.0&quot; width=&quot;7&quot; height=&quot;40&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;72&quot; y=&quot;72.0&quot; width=&quot;7&quot; height=&quot;76&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;85&quot; y=&quot;54.0&quot; width=&quot;7&quot; height=&quot;112&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;98&quot; y=&quot;67.0&quot; width=&quot;7&quot; height=&quot;86&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;111&quot; y=&quot;84.0&quot; width=&quot;7&quot; height=&quot;52&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;124&quot; y=&quot;61.0&quot; width=&quot;7&quot; height=&quot;98&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;137&quot; y=&quot;40.0&quot; width=&quot;7&quot; height=&quot;140&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;150&quot; y=&quot;56.0&quot; width=&quot;7&quot; height=&quot;108&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;163&quot; y=&quot;78.0&quot; width=&quot;7&quot; height=&quot;64&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;176&quot; y=&quot;66.0&quot; width=&quot;7&quot; height=&quot;88&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;189&quot; y=&quot;47.0&quot; width=&quot;7&quot; height=&quot;126&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;202&quot; y=&quot;63.0&quot; width=&quot;7&quot; height=&quot;94&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;215&quot; y=&quot;81.0&quot; width=&quot;7&quot; height=&quot;58&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;228&quot; y=&quot;74.0&quot; width=&quot;7&quot; height=&quot;72&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;241&quot; y=&quot;87.0&quot; width=&quot;7&quot; height=&quot;46&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;254&quot; y=&quot;58.0&quot; width=&quot;7&quot; height=&quot;104&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;267&quot; y=&quot;75.0&quot; width=&quot;7&quot; height=&quot;70&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;280&quot; y=&quot;88.0&quot; width=&quot;7&quot; height=&quot;44&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;293&quot; y=&quot;82.0&quot; width=&quot;7&quot; height=&quot;56&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;306&quot; y=&quot;95.0&quot; width=&quot;7&quot; height=&quot;30&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;319&quot; y=&quot;91.0&quot; width=&quot;7&quot; height=&quot;38&quot; rx=&quot;3.5&quot;/&gt;&lt;rect x=&quot;332&quot; y=&quot;100.0&quot; width=&quot;7&quot; height=&quot;20&quot; rx=&quot;3.5&quot;/&gt;&lt;/g&gt;
+        &lt;text x=&quot;180&quot; y=&quot;225&quot; text-anchor=&quot;middle&quot; fill=&quot;#0b5d45&quot; font-size=&quot;20&quot; font-family=&quot;Georgia, serif&quot;&gt;Sa · Re · Ga · Ma · Pa&lt;/text&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;classes&quot; id=&quot;classes&quot; aria-labelledby=&quot;classes-title&quot;&gt;
+    &lt;div class=&quot;wrap&quot;&gt;
+      &lt;h2 id=&quot;classes-title&quot;&gt;Courses and batch schedule&lt;/h2&gt;
+      &lt;p&gt;Filter the batches, then choose one to fill it into the trial form.&lt;/p&gt;
+      &lt;ul class=&quot;courses&quot;&gt;&lt;li&gt;&lt;h3&gt;Acoustic &amp;amp; Electric Guitar&lt;/h3&gt;&lt;p&gt;Open chords, rhythm, lead basics and tone.&lt;/p&gt;&lt;strong&gt;&amp;#8377;2,200 / month&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;h3&gt;Hindustani / Western Vocals&lt;/h3&gt;&lt;p&gt;Riyaz, breath control, raags, scales and performance.&lt;/p&gt;&lt;strong&gt;&amp;#8377;2,000 / month&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;h3&gt;Keyboard &amp;amp; Music Theory&lt;/h3&gt;&lt;p&gt;Two-hand technique, notation, chords and harmony.&lt;/p&gt;&lt;strong&gt;&amp;#8377;2,400 / month&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;&lt;h3&gt;Rhythm &amp;amp; Ear Training&lt;/h3&gt;&lt;p&gt;Taals, intervals, listening drills and production workshops.&lt;/p&gt;&lt;strong&gt;&amp;#8377;1,800 / month&lt;/strong&gt;&lt;/li&gt;&lt;/ul&gt;
+      &lt;div class=&quot;filters&quot;&gt;
+        &lt;div&gt;&lt;label for=&quot;f-days&quot;&gt;Days&lt;/label&gt;&lt;select id=&quot;f-days&quot;&gt;&lt;option value=&quot;all&quot;&gt;All days&lt;/option&gt;&lt;option value=&quot;weekday&quot;&gt;Weekdays&lt;/option&gt;&lt;option value=&quot;weekend&quot;&gt;Weekend batch&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;label for=&quot;f-instrument&quot;&gt;Instrument&lt;/label&gt;&lt;select id=&quot;f-instrument&quot;&gt;&lt;option value=&quot;all&quot;&gt;All instruments&lt;/option&gt;&lt;option value=&quot;Guitar&quot;&gt;Guitar&lt;/option&gt;&lt;option value=&quot;Vocals&quot;&gt;Vocals&lt;/option&gt;&lt;option value=&quot;Keyboard&quot;&gt;Keyboard &amp;amp; theory&lt;/option&gt;&lt;option value=&quot;Rhythm&quot;&gt;Rhythm &amp;amp; ear training&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;label for=&quot;f-level&quot;&gt;Skill level&lt;/label&gt;&lt;select id=&quot;f-level&quot;&gt;&lt;option value=&quot;all&quot;&gt;All levels&lt;/option&gt;&lt;option value=&quot;Beginner&quot;&gt;Beginner&lt;/option&gt;&lt;option value=&quot;Intermediate&quot;&gt;Intermediate&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+        &lt;button type=&quot;button&quot; id=&quot;f-reset&quot; class=&quot;pick&quot;&gt;Reset filters&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p id=&quot;schedule-status&quot; class=&quot;status&quot; role=&quot;status&quot;&gt;Showing 8 of 8 batches.&lt;/p&gt;
+      &lt;table&gt;
+        &lt;caption&gt;Batch schedule (IST). Seat numbers are sample data.&lt;/caption&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Class&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Days&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Time&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Level&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Instructor&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Seats&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Action&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody id=&quot;schedule&quot;&gt;
+          &lt;tr data-batch=&quot;G1&quot; data-instrument=&quot;Guitar&quot; data-days=&quot;weekday&quot; data-level=&quot;Beginner&quot; data-name=&quot;Acoustic &amp; Electric Guitar, Mon, Wed, 5:00–6:00 PM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Acoustic &amp; Electric Guitar&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Mon, Wed&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;5:00–6:00 PM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Beginner&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Arjun Vale&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat few&quot;&gt;3 seats left&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Acoustic &amp; Electric Guitar, Mon, Wed, Beginner&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;G2&quot; data-instrument=&quot;Guitar&quot; data-days=&quot;weekend&quot; data-level=&quot;Intermediate&quot; data-name=&quot;Acoustic &amp; Electric Guitar, Sat, 10:00–11:30 AM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Acoustic &amp; Electric Guitar&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Sat&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;10:00–11:30 AM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Intermediate&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Arjun Vale&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat open&quot;&gt;Open&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Acoustic &amp; Electric Guitar, Sat, Intermediate&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;V1&quot; data-instrument=&quot;Vocals&quot; data-days=&quot;weekday&quot; data-level=&quot;Beginner&quot; data-name=&quot;Hindustani Vocals, Tue, Thu, 4:30–5:30 PM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Hindustani Vocals&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Tue, Thu&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;4:30–5:30 PM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Beginner&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Meera Linden&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat open&quot;&gt;Open&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Hindustani Vocals, Tue, Thu, Beginner&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;V2&quot; data-instrument=&quot;Vocals&quot; data-days=&quot;weekend&quot; data-level=&quot;Intermediate&quot; data-name=&quot;Western Vocals, Sun, 10:00–11:00 AM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Western Vocals&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Sun&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;10:00–11:00 AM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Intermediate&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Elena Marsh&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat full&quot;&gt;Full, waitlist&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Join waitlist: Western Vocals, Sun, Intermediate&quot;&gt;Join waitlist&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;K1&quot; data-instrument=&quot;Keyboard&quot; data-days=&quot;weekday&quot; data-level=&quot;Beginner&quot; data-name=&quot;Keyboard &amp; Music Theory, Wed, Fri, 6:00–7:00 PM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Keyboard &amp; Music Theory&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Wed, Fri&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;6:00–7:00 PM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Beginner&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Nisha Rowan&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat open&quot;&gt;Open&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Keyboard &amp; Music Theory, Wed, Fri, Beginner&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;K2&quot; data-instrument=&quot;Keyboard&quot; data-days=&quot;weekend&quot; data-level=&quot;Intermediate&quot; data-name=&quot;Keyboard &amp; Music Theory, Sat, 11:30 AM–1:00 PM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Keyboard &amp; Music Theory&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Sat&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;11:30 AM–1:00 PM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Intermediate&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Nisha Rowan&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat few&quot;&gt;2 seats left&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Keyboard &amp; Music Theory, Sat, Intermediate&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;R1&quot; data-instrument=&quot;Rhythm&quot; data-days=&quot;weekday&quot; data-level=&quot;Beginner&quot; data-name=&quot;Rhythm &amp; Ear Training, Fri, 5:00–6:00 PM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Rhythm &amp; Ear Training&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Fri&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;5:00–6:00 PM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Beginner&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Kabir Fern&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat open&quot;&gt;Open&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Rhythm &amp; Ear Training, Fri, Beginner&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr data-batch=&quot;R2&quot; data-instrument=&quot;Rhythm&quot; data-days=&quot;weekend&quot; data-level=&quot;Intermediate&quot; data-name=&quot;Production &amp; Ear Training Workshop, Sun, 11:30 AM–1:00 PM&quot;&gt;
+            &lt;td data-label=&quot;Class&quot;&gt;Production &amp; Ear Training Workshop&lt;/td&gt;&lt;td data-label=&quot;Days&quot;&gt;Sun&lt;/td&gt;&lt;td data-label=&quot;Time&quot;&gt;11:30 AM–1:00 PM&lt;/td&gt;&lt;td data-label=&quot;Level&quot;&gt;Intermediate&lt;/td&gt;&lt;td data-label=&quot;Instructor&quot;&gt;Kabir Fern&lt;/td&gt;&lt;td data-label=&quot;Seats&quot;&gt;&lt;span class=&quot;seat few&quot;&gt;4 seats left&lt;/span&gt;&lt;/td&gt;
+            &lt;td data-label=&quot;&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pick&quot; aria-label=&quot;Choose batch: Production &amp; Ear Training Workshop, Sun, Intermediate&quot;&gt;Choose batch&lt;/button&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p id=&quot;empty&quot; class=&quot;empty&quot; hidden&gt;No batch matches these filters. Reset the filters to see all batches.&lt;/p&gt;
+      &lt;div class=&quot;studio&quot; aria-labelledby=&quot;studio-title&quot; role=&quot;group&quot;&gt;
+        &lt;div&gt;&lt;h3 id=&quot;studio-title&quot;&gt;Practice corner&lt;/h3&gt;&lt;p&gt;A metronome and a reference tone. Sound stays off until you press a button.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;tool&quot;&gt;
+          &lt;label for=&quot;bpm&quot;&gt;Tempo: &lt;output id=&quot;bpm-out&quot;&gt;80&lt;/output&gt; BPM&lt;/label&gt;
+          &lt;input type=&quot;range&quot; id=&quot;bpm&quot; min=&quot;40&quot; max=&quot;208&quot; value=&quot;80&quot;&gt;
+          &lt;div class=&quot;tool-row&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;metro&quot; class=&quot;pick&quot; aria-pressed=&quot;false&quot;&gt;Start metronome&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;tap&quot; class=&quot;pick&quot;&gt;Tap tempo&lt;/button&gt;&lt;span id=&quot;beat&quot; class=&quot;beat&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;tool&quot;&gt;
+          &lt;label for=&quot;note&quot;&gt;Reference note&lt;/label&gt;
+          &lt;select id=&quot;note&quot;&gt;&lt;option value=&quot;261.63&quot;&gt;Sa (C4)&lt;/option&gt;&lt;option value=&quot;293.66&quot;&gt;Re (D4)&lt;/option&gt;&lt;option value=&quot;329.63&quot;&gt;Ga (E4)&lt;/option&gt;&lt;option value=&quot;392&quot;&gt;Pa (G4)&lt;/option&gt;&lt;option value=&quot;440&quot; selected&gt;A4, 440 Hz&lt;/option&gt;&lt;/select&gt;
+          &lt;div class=&quot;tool-row&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;tone&quot; class=&quot;pick&quot; aria-pressed=&quot;false&quot;&gt;Play tone&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p id=&quot;audio-msg&quot; class=&quot;error&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;enquiry&quot; id=&quot;enquiry&quot; aria-labelledby=&quot;enquiry-title&quot;&gt;
+    &lt;div class=&quot;wrap enquiry-grid&quot;&gt;
+      &lt;div&gt;
+        &lt;h2 id=&quot;enquiry-title&quot;&gt;Enquire or book a trial&lt;/h2&gt;
+        &lt;p&gt;Tell us what you want to play and what you hope to achieve.&lt;/p&gt;
+        &lt;address&gt;Raga &amp;amp; Riff Academy&lt;br&gt;12 Banyan Lane, Willowmere&lt;br&gt;Open every day, 10 AM to 7 PM&lt;/address&gt;
+        &lt;p class=&quot;demo&quot;&gt;Demonstration site. The academy, people and address are fictional, and the form sends and stores nothing.&lt;/p&gt;
+        &lt;div class=&quot;preview&quot; id=&quot;preview&quot; tabindex=&quot;-1&quot; hidden&gt;
+          &lt;h3&gt;Enquiry Preview (Demo Only)&lt;/h3&gt;
+          &lt;p&gt;Your details passed all checks. Nothing was sent or saved.&lt;/p&gt;
+          &lt;dl id=&quot;preview-list&quot;&gt;&lt;/dl&gt;
+          &lt;button type=&quot;button&quot; id=&quot;preview-clear&quot; class=&quot;pick&quot;&gt;Clear preview&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;form id=&quot;form&quot; novalidate&gt;
+        &lt;p class=&quot;hint&quot;&gt;All fields are required.&lt;/p&gt;
+        &lt;p id=&quot;picked&quot; class=&quot;picked&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+        &lt;div id=&quot;summary&quot; class=&quot;summary&quot; role=&quot;alert&quot; hidden&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;name&quot;&gt;Student name&lt;/label&gt;&lt;input id=&quot;name&quot; name=&quot;name&quot; required aria-describedby=&quot;name-error&quot; autocomplete=&quot;name&quot;&gt;&lt;p class=&quot;error&quot; id=&quot;name-error&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;contact&quot;&gt;Email or mobile number&lt;/label&gt;&lt;input id=&quot;contact&quot; name=&quot;contact&quot; required aria-describedby=&quot;contact-error&quot; autocomplete=&quot;email&quot;&gt;&lt;p class=&quot;error&quot; id=&quot;contact-error&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;choice&quot;&gt;Preferred instrument or batch&lt;/label&gt;&lt;select id=&quot;choice&quot; name=&quot;choice&quot; required aria-describedby=&quot;choice-error&quot;&gt;&lt;option value=&quot;&quot;&gt;Select one&lt;/option&gt;&lt;optgroup label=&quot;Instrument, any batch&quot;&gt;&lt;option value=&quot;Guitar&quot;&gt;Guitar&lt;/option&gt;&lt;option value=&quot;Vocals&quot;&gt;Vocals&lt;/option&gt;&lt;option value=&quot;Keyboard&quot;&gt;Keyboard &amp;amp; theory&lt;/option&gt;&lt;option value=&quot;Rhythm&quot;&gt;Rhythm &amp;amp; ear training&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label=&quot;Specific batch&quot;&gt;&lt;option value=&quot;G1&quot;&gt;Acoustic &amp; Electric Guitar · Mon, Wed · Beginner&lt;/option&gt;&lt;option value=&quot;G2&quot;&gt;Acoustic &amp; Electric Guitar · Sat · Intermediate&lt;/option&gt;&lt;option value=&quot;V1&quot;&gt;Hindustani Vocals · Tue, Thu · Beginner&lt;/option&gt;&lt;option value=&quot;V2&quot;&gt;Western Vocals · Sun · Intermediate (waitlist)&lt;/option&gt;&lt;option value=&quot;K1&quot;&gt;Keyboard &amp; Music Theory · Wed, Fri · Beginner&lt;/option&gt;&lt;option value=&quot;K2&quot;&gt;Keyboard &amp; Music Theory · Sat · Intermediate&lt;/option&gt;&lt;option value=&quot;R1&quot;&gt;Rhythm &amp; Ear Training · Fri · Beginner&lt;/option&gt;&lt;option value=&quot;R2&quot;&gt;Production &amp; Ear Training Workshop · Sun · Intermediate&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;&lt;p class=&quot;error&quot; id=&quot;choice-error&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;level&quot;&gt;Skill level&lt;/label&gt;&lt;select id=&quot;level&quot; name=&quot;level&quot; required aria-describedby=&quot;level-error&quot;&gt;&lt;option value=&quot;&quot;&gt;Select your level&lt;/option&gt;&lt;option&gt;Beginner&lt;/option&gt;&lt;option&gt;Intermediate&lt;/option&gt;&lt;option&gt;Not sure yet&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;error&quot; id=&quot;level-error&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;message&quot;&gt;Message or goals&lt;/label&gt;&lt;textarea id=&quot;message&quot; name=&quot;message&quot; required aria-describedby=&quot;message-error&quot; rows=&quot;4&quot; maxlength=&quot;500&quot;&gt;&lt;/textarea&gt;&lt;p class=&quot;error&quot; id=&quot;message-error&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;button class=&quot;btn btn-solid&quot; type=&quot;submit&quot;&gt;Preview my enquiry&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;&lt;div class=&quot;wrap&quot;&gt;&amp;copy; 2026 Raga &amp;amp; Riff Academy (fictional). Built for demonstration.&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="f1">styles.css</h2><pre><code>:root{--emerald:#0b5d45;--emerald-dark:#073f2f;--emerald-soft:#dcebe2;--offwhite:#f7f6ef;--ink:#14261f;--error:#a12622}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--offwhite);color:var(--ink);font:1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:&quot;Young Serif&quot;,Georgia,serif;font-weight:400;line-height:1.2;margin:0 0 .6rem;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:20;background:#fff;padding:.5rem 1rem}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--emerald-dark);color:var(--offwhite)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:4rem}
+.site-header a{color:inherit;text-decoration:none}
+.brand{font:1.3rem &quot;Young Serif&quot;,Georgia,serif}
+nav{display:flex;gap:1.5rem}
+nav a{padding:.5rem 0}
+nav a:hover{text-decoration:underline}
+.menu-btn{display:none;background:none;color:inherit;border:1px solid currentColor;border-radius:6px;padding:.45rem .9rem;font:inherit}
+
+.hero{background:linear-gradient(150deg,var(--emerald-dark),var(--emerald) 70%,#14805f);color:var(--offwhite);padding-block:4rem}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
+.lead{font-size:1.15rem;max-width:34rem}
+.art{width:100%;height:auto}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:8px;border:2px solid transparent;font:700 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn-light{background:var(--offwhite);color:var(--emerald-dark)}
+.btn-line{border-color:var(--offwhite);color:var(--offwhite)}
+.btn-solid{background:var(--emerald);color:#fff}
+
+.classes{padding-block:3.5rem;background:linear-gradient(var(--offwhite),var(--emerald-soft))}
+.courses{list-style:none;padding:0;margin:1.8rem 0 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);border-block:2px solid var(--emerald)}
+.courses li{padding:1.2rem 1rem;display:flex;flex-direction:column}
+.courses li+li{border-left:1px solid #a9c6b7}
+.courses p{margin:0 0 .8rem;flex:1}
+.courses strong{color:var(--emerald)}
+.filters{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
+.filters&gt;div{flex:1 1 180px;min-width:0}
+.pick{border:1px solid var(--emerald);background:var(--offwhite);color:var(--emerald-dark);border-radius:999px;padding:.45rem 1rem;font:700 .95rem Figtree,system-ui,sans-serif;cursor:pointer}
+.pick:hover,.pick[aria-pressed=&quot;true&quot;]{background:var(--emerald);color:#fff}
+.seat{display:inline-block;border-radius:6px;padding:0 .5rem;font-size:.85rem;font-weight:700;background:#d7ecdf;color:#07513a}
+.seat.few{background:#fbe9b7;color:#6b4a00}
+.seat.full{background:#f6d5d3;color:#86201c}
+.empty{background:#fffef9;padding:1rem}
+.studio{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.5rem;background:var(--emerald-dark);color:var(--offwhite);border-radius:14px;padding:1.5rem}
+.tool-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+input[type=range]{padding:0;accent-color:#e0a100}
+.beat{width:16px;height:16px;border-radius:50%;border:2px solid currentColor}
+.beat.on{background:#e0a100}
+.studio .error{color:#ffd1ce;grid-column:1/-1;min-height:0}
+.preview{background:#fffef9;border:2px dashed var(--emerald);border-radius:12px;padding:1.2rem;margin-top:1.2rem;overflow-wrap:anywhere}
+.preview dt{font-weight:700}
+.preview dd{margin:0 0 .5rem;white-space:pre-wrap}
+.picked{color:var(--emerald-dark);font-weight:700;margin:0}
+.backdrop{position:fixed;inset:0;background:#0008;z-index:9}
+.status{margin:.8rem 0}
+table{width:100%;border-collapse:collapse;background:#fffef9}
+caption{text-align:left;font-weight:700;padding-block:.4rem}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid #cfdfd5}
+th{background:var(--emerald);color:#fff}
+
+.enquiry{padding-block:3.5rem;background:var(--emerald-soft)}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:start}
+address{font-style:normal;margin-block:1.2rem}
+.demo{font-size:.9rem;border-top:1px solid var(--emerald);padding-top:.8rem}
+form{background:var(--offwhite);padding:1.6rem;border-radius:14px;min-width:0}
+.hint{margin-top:0}
+.field{margin-bottom:.5rem}
+label{display:block;font-weight:700}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #66877a;border-radius:6px;padding:.6rem .7rem}
+[aria-invalid=&quot;true&quot;]{border:2px solid var(--error)}
+.error{color:var(--error);margin:.2rem 0 0;min-height:1.3em;font-size:.9rem}
+.summary{border:2px solid var(--error);color:var(--error);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem}
+footer{background:var(--emerald-dark);color:var(--offwhite);padding-block:1.5rem;font-size:.9rem}
+
+@media (max-width:860px){
+  .hero-grid,.enquiry-grid{grid-template-columns:minmax(0,1fr)}
+  .courses{grid-template-columns:minmax(0,1fr)}
+  .courses li+li{border-left:0;border-top:1px solid #a9c6b7}
+}
+@media (max-width:1000px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table,tbody,tr,td,caption{display:block}
+  table{background:none}
+  tr{background:#fffef9;border:1px solid #a9c6b7;border-radius:10px;margin-bottom:.8rem;padding:.4rem 0}
+  tr[hidden]{display:none}
+  td{display:flex;justify-content:space-between;gap:1rem;border:0;padding:.25rem .9rem;text-align:right}
+  td::before{content:attr(data-label);font-weight:700}
+}
+@media (max-width:700px){
+  .brand{font-size:1.1rem}
+  .js .menu-btn{display:block;position:relative;z-index:11}
+  nav{flex-direction:column;gap:0;width:100%}
+  .js nav{position:fixed;top:0;right:0;bottom:0;width:min(280px,80vw);padding:5rem 1.5rem 1rem;background:var(--emerald-dark);visibility:hidden;transform:translateX(100%);transition:transform .2s,visibility .2s;overflow-y:auto}
+  .js nav.open{visibility:visible;transform:none}
+  nav a{padding:.8rem 0;border-top:1px solid #ffffff33}
+  body.locked{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js nav{transition:none}}
+.pick,.seat{white-space:nowrap}th,td{padding-inline:.7rem}
+</code></pre>
+<h2 id="f2">script.js</h2><pre><code>(function () {
+  &quot;use strict&quot;;
+  document.documentElement.classList.add(&quot;js&quot;);
+  const $ = (id) =&gt; document.getElementById(id);
+
+  /* Mobile drawer */
+  const menuBtn = $(&quot;menu-btn&quot;), nav = $(&quot;nav&quot;), backdrop = $(&quot;backdrop&quot;);
+  const outside = [$(&quot;main&quot;), document.querySelector(&quot;footer&quot;), document.querySelector(&quot;.brand&quot;)];
+  const isOpen = () =&gt; nav.classList.contains(&quot;open&quot;);
+  function setMenu(open) {
+    nav.classList.toggle(&quot;open&quot;, open);
+    document.body.classList.toggle(&quot;locked&quot;, open);
+    backdrop.hidden = !open;
+    outside.forEach((el) =&gt; { el.inert = open; });
+    menuBtn.setAttribute(&quot;aria-expanded&quot;, String(open));
+    menuBtn.textContent = open ? &quot;Close&quot; : &quot;Menu&quot;;
+  }
+  menuBtn.addEventListener(&quot;click&quot;, () =&gt; setMenu(!isOpen()));
+  backdrop.addEventListener(&quot;click&quot;, () =&gt; { setMenu(false); menuBtn.focus(); });
+  nav.addEventListener(&quot;click&quot;, (e) =&gt; { if (e.target.closest(&quot;a&quot;)) setMenu(false); });
+  document.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+    if (!isOpen()) return;
+    if (e.key === &quot;Escape&quot;) { setMenu(false); menuBtn.focus(); return; }
+    if (e.key !== &quot;Tab&quot;) return;
+    const items = [menuBtn, ...nav.querySelectorAll(&quot;a&quot;)];
+    let i = items.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+    e.preventDefault();
+    items[(i + items.length) % items.length].focus();
+  });
+  matchMedia(&quot;(min-width: 701px)&quot;).addEventListener(&quot;change&quot;, (e) =&gt; { if (e.matches) setMenu(false); });
+
+  /* Schedule filters */
+  const rows = [...document.querySelectorAll(&quot;#schedule tr&quot;)];
+  const filters = { days: $(&quot;f-days&quot;), instrument: $(&quot;f-instrument&quot;), level: $(&quot;f-level&quot;) };
+  function applyFilters() {
+    let shown = 0;
+    rows.forEach((row) =&gt; {
+      row.hidden = !Object.entries(filters).every(([key, sel]) =&gt; sel.value === &quot;all&quot; || row.dataset[key] === sel.value);
+      if (!row.hidden) shown++;
+    });
+    $(&quot;empty&quot;).hidden = shown &gt; 0;
+    $(&quot;schedule-status&quot;).textContent = &quot;Showing &quot; + shown + &quot; of &quot; + rows.length + &quot; batches.&quot;;
+  }
+  Object.values(filters).forEach((s) =&gt; s.addEventListener(&quot;change&quot;, applyFilters));
+  $(&quot;f-reset&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    Object.values(filters).forEach((s) =&gt; { s.value = &quot;all&quot;; });
+    applyFilters();
+  });
+
+  /* Enquiry form. Data stays in this page only. */
+  const form = $(&quot;form&quot;), summary = $(&quot;summary&quot;), preview = $(&quot;preview&quot;), picked = $(&quot;picked&quot;);
+  const rules = {
+    name: (v) =&gt; /^[\p{L}\p{M}][\p{L}\p{M} .&#x27;-]+$/u.test(v) ? &quot;&quot; : &quot;Enter the student&#x27;s name using at least 2 letters.&quot;,
+    contact: (v) =&gt; {
+      if (!v) return &quot;Enter an email address or mobile number.&quot;;
+      if (v.includes(&quot;@&quot;)) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? &quot;&quot; : &quot;Enter an email address such as name@example.com.&quot;;
+      return /^(\+91)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g, &quot;&quot;)) ? &quot;&quot; : &quot;Enter a valid email, or a 10-digit mobile number starting with 6 to 9.&quot;;
+    },
+    choice: (v) =&gt; v ? &quot;&quot; : &quot;Select an instrument or batch.&quot;,
+    level: (v) =&gt; v ? &quot;&quot; : &quot;Select a skill level.&quot;,
+    message: (v) =&gt; v.length &gt;= 10 ? &quot;&quot; : &quot;Write at least 10 characters about your goals.&quot;
+  };
+  function validate(id) {
+    const field = $(id), message = rules[id](field.value.trim());
+    field.setAttribute(&quot;aria-invalid&quot;, String(Boolean(message)));
+    $(id + &quot;-error&quot;).textContent = message;
+    return !message;
+  }
+  function refreshSummary() {
+    if (!form.querySelector(&#x27;[aria-invalid=&quot;true&quot;]&#x27;)) summary.hidden = true;
+  }
+  Object.keys(rules).forEach((id) =&gt; {
+    $(id).addEventListener(&quot;blur&quot;, () =&gt; { validate(id); refreshSummary(); });
+    $(id).addEventListener(&quot;input&quot;, () =&gt; {
+      preview.hidden = true;
+      if ($(id).getAttribute(&quot;aria-invalid&quot;) === &quot;true&quot;) { validate(id); refreshSummary(); }
+    });
+  });
+
+  rows.forEach((row) =&gt; row.querySelector(&quot;button&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    $(&quot;choice&quot;).value = row.dataset.batch;
+    $(&quot;level&quot;).value = row.dataset.level;
+    validate(&quot;choice&quot;); validate(&quot;level&quot;); refreshSummary();
+    preview.hidden = true;
+    picked.textContent = &quot;Selected: &quot; + row.dataset.name;
+    $(&quot;enquiry&quot;).scrollIntoView();
+    $(&quot;name&quot;).focus({ preventScroll: true });
+  }));
+  $(&quot;choice&quot;).addEventListener(&quot;change&quot;, () =&gt; { picked.textContent = &quot;&quot;; });
+
+  // Keep focus on the field while Submit is pressed, so a blur error cannot move the button mid-click.
+  form.querySelector(&#x27;[type=&quot;submit&quot;]&#x27;).addEventListener(&quot;mousedown&quot;, (e) =&gt; e.preventDefault());
+
+  form.addEventListener(&quot;submit&quot;, (e) =&gt; {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter((id) =&gt; !validate(id));
+    summary.hidden = bad.length === 0;
+    if (bad.length) {
+      preview.hidden = true;
+      summary.textContent = &quot;Please correct &quot; + bad.length + (bad.length === 1 ? &quot; field.&quot; : &quot; fields.&quot;);
+      $(bad[0]).focus();
+      return;
+    }
+    const list = $(&quot;preview-list&quot;);
+    list.textContent = &quot;&quot;;
+    [[&quot;Student&quot;, $(&quot;name&quot;).value], [&quot;Contact&quot;, $(&quot;contact&quot;).value],
+     [&quot;Instrument or batch&quot;, $(&quot;choice&quot;).selectedOptions[0].textContent],
+     [&quot;Skill level&quot;, $(&quot;level&quot;).value], [&quot;Goals&quot;, $(&quot;message&quot;).value]].forEach(([term, value]) =&gt; {
+      const dt = document.createElement(&quot;dt&quot;), dd = document.createElement(&quot;dd&quot;);
+      dt.textContent = term; dd.textContent = value.trim();
+      list.append(dt, dd);
+    });
+    form.reset();
+    picked.textContent = &quot;&quot;;
+    form.querySelectorAll(&quot;[aria-invalid]&quot;).forEach((f) =&gt; f.removeAttribute(&quot;aria-invalid&quot;));
+    preview.hidden = false;
+    preview.focus();
+  });
+  $(&quot;preview-clear&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    $(&quot;preview-list&quot;).textContent = &quot;&quot;;
+    preview.hidden = true;
+    $(&quot;name&quot;).focus();
+  });
+
+  /* Metronome and reference tone (Web Audio, silent until pressed) */
+  let ctx, metroTimer = null, osc = null, taps = [];
+  const metroBtn = $(&quot;metro&quot;), toneBtn = $(&quot;tone&quot;), bpm = $(&quot;bpm&quot;), beat = $(&quot;beat&quot;);
+  function audio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { $(&quot;audio-msg&quot;).textContent = &quot;This browser cannot play audio.&quot;; return null; }
+    ctx = ctx || new AC();
+    ctx.resume();
+    return ctx;
+  }
+  function click() {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.frequency.value = 1000;
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + 0.06);
+    beat.classList.add(&quot;on&quot;);
+    setTimeout(() =&gt; beat.classList.remove(&quot;on&quot;), 90);
+  }
+  function setMetro(on) {
+    clearInterval(metroTimer); metroTimer = null;
+    if (on &amp;&amp; !audio()) return;
+    if (on) { click(); metroTimer = setInterval(click, 60000 / Number(bpm.value)); }
+    metroBtn.setAttribute(&quot;aria-pressed&quot;, String(on));
+    metroBtn.textContent = on ? &quot;Stop metronome&quot; : &quot;Start metronome&quot;;
+  }
+  function setTone(on) {
+    if (osc) { osc.stop(); osc = null; }
+    if (on) {
+      if (!audio()) return;
+      const g = ctx.createGain();
+      g.gain.value = 0.12;
+      osc = ctx.createOscillator();
+      osc.frequency.value = Number($(&quot;note&quot;).value);
+      osc.connect(g).connect(ctx.destination);
+      osc.start();
+    }
+    toneBtn.setAttribute(&quot;aria-pressed&quot;, String(on));
+    toneBtn.textContent = on ? &quot;Stop tone&quot; : &quot;Play tone&quot;;
+  }
+  function showBpm() {
+    $(&quot;bpm-out&quot;).textContent = bpm.value;
+    if (metroTimer) setMetro(true);
+  }
+  metroBtn.addEventListener(&quot;click&quot;, () =&gt; setMetro(!metroTimer));
+  toneBtn.addEventListener(&quot;click&quot;, () =&gt; setTone(!osc));
+  bpm.addEventListener(&quot;input&quot;, showBpm);
+  $(&quot;note&quot;).addEventListener(&quot;change&quot;, () =&gt; { if (osc) setTone(true); });
+  $(&quot;tap&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    const now = performance.now();
+    if (taps.length &amp;&amp; now - taps[taps.length - 1] &gt; 2000) taps = [];
+    taps = [...taps, now].slice(-5);
+    if (taps.length &lt; 2) return;
+    bpm.value = Math.round(60000 / ((now - taps[0]) / (taps.length - 1)));
+    showBpm();
+  });
+  document.addEventListener(&quot;visibilitychange&quot;, () =&gt; { if (document.hidden) { setMetro(false); setTone(false); } });
+})();
+</code></pre>
+<h2 id="f3">tests/check.js</h2><pre><code>// Run with: npm install playwright &amp;&amp; node tests/check.js
+const { chromium } = require(&quot;playwright&quot;);
+const path = require(&quot;path&quot;);
+const url = &quot;file://&quot; + path.join(__dirname, &quot;..&quot;, &quot;index.html&quot;);
+let passed = 0, failed = 0;
+const check = (ok, label) =&gt; { console.log((ok ? &quot;PASS &quot; : &quot;FAIL &quot;) + label); ok ? passed++ : failed++; };
+
+(async () =&gt; {
+  const browser = await chromium.launch();
+  for (const width of [360, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: width === 360 ? 740 : 800 } });
+    const errors = [];
+    page.on(&quot;pageerror&quot;, (e) =&gt; errors.push(e.message));
+    await page.goto(url);
+    const tag = width + &quot;px: &quot;;
+    const fits = async (state) =&gt; {
+      const [sw, iw] = await page.evaluate(() =&gt; [document.documentElement.scrollWidth, innerWidth]);
+      check(sw &lt;= iw, tag + &quot;no overflow &quot; + state + &quot; (scrollWidth &quot; + sw + &quot; &lt;= &quot; + iw + &quot;)&quot;);
+    };
+    const visible = () =&gt; page.locator(&quot;#schedule tr:visible&quot;).count();
+    const active = () =&gt; page.evaluate(() =&gt; document.activeElement.id || document.activeElement.textContent.trim());
+
+    await fits(&quot;on load&quot;);
+    check(await page.locator(&quot;main &gt; section&quot;).count() === 3, tag + &quot;three sections render&quot;);
+    await page.screenshot({ path: path.join(__dirname, &quot;..&quot;, &quot;screenshots&quot;, width + &quot;px.png&quot;), fullPage: true });
+    await page.keyboard.press(&quot;Tab&quot;);
+    check(await active() === &quot;Skip to content&quot;, tag + &quot;first Tab reaches skip link&quot;);
+
+    if (width === 360) {
+      await page.focus(&quot;#menu-btn&quot;); await page.keyboard.press(&quot;Enter&quot;);
+      await page.waitForTimeout(300);
+      check(await page.isVisible(&quot;#nav&quot;), tag + &quot;drawer opens from keyboard&quot;);
+      await fits(&quot;with drawer open&quot;);
+      for (let i = 0; i &lt; 4; i++) await page.keyboard.press(&quot;Tab&quot;);
+      check(await active() === &quot;menu-btn&quot;, tag + &quot;focus stays inside drawer&quot;);
+      await page.keyboard.press(&quot;Escape&quot;);
+      await page.waitForTimeout(300);
+      check(!(await page.isVisible(&quot;#nav&quot;)) &amp;&amp; await active() === &quot;menu-btn&quot;, tag + &quot;Escape closes drawer and returns focus&quot;);
+      await page.click(&quot;#menu-btn&quot;); await page.click(&#x27;#nav a[href=&quot;#classes&quot;]&#x27;);
+      await page.waitForTimeout(300);
+      check(!(await page.isVisible(&quot;#nav&quot;)) &amp;&amp; page.url().endsWith(&quot;#classes&quot;), tag + &quot;drawer link navigates and closes&quot;);
+    } else {
+      await page.click(&#x27;#nav a[href=&quot;#classes&quot;]&#x27;);
+      check(page.url().endsWith(&quot;#classes&quot;), tag + &quot;navigation link works&quot;);
+    }
+
+    await page.selectOption(&quot;#f-days&quot;, &quot;weekend&quot;);
+    check(await visible() === 4, tag + &quot;weekend filter shows 4 batches&quot;);
+    await page.selectOption(&quot;#f-instrument&quot;, &quot;Guitar&quot;);
+    check(await visible() === 1, tag + &quot;weekend + guitar shows 1 batch&quot;);
+    await page.selectOption(&quot;#f-level&quot;, &quot;Beginner&quot;);
+    check(await visible() === 0 &amp;&amp; await page.isVisible(&quot;#empty&quot;), tag + &quot;no match shows empty message&quot;);
+    await page.click(&quot;#f-reset&quot;);
+    check(await visible() === 8, tag + &quot;reset shows 8 batches&quot;);
+
+    await page.click(&#x27;[data-batch=&quot;K2&quot;] button&#x27;);
+    check(await page.inputValue(&quot;#choice&quot;) === &quot;K2&quot; &amp;&amp; await page.inputValue(&quot;#level&quot;) === &quot;Intermediate&quot;, tag + &quot;choosing a batch fills the form&quot;);
+    check(await active() === &quot;name&quot;, tag + &quot;focus moves to student name&quot;);
+
+    await page.click(&quot;#metro&quot;);
+    check(await page.getAttribute(&quot;#metro&quot;, &quot;aria-pressed&quot;) === &quot;true&quot;, tag + &quot;metronome starts&quot;);
+    await page.click(&quot;#metro&quot;);
+    check(await page.getAttribute(&quot;#metro&quot;, &quot;aria-pressed&quot;) === &quot;false&quot;, tag + &quot;metronome stops&quot;);
+    await page.click(&quot;#tone&quot;); await page.click(&quot;#tone&quot;);
+    check(await page.textContent(&quot;#tone&quot;) === &quot;Play tone&quot;, tag + &quot;reference tone toggles&quot;);
+
+    await page.reload();
+    await page.focus(&quot;#name&quot;); await page.keyboard.press(&quot;Tab&quot;);
+    check(await page.getAttribute(&quot;#name&quot;, &quot;aria-invalid&quot;) === &quot;true&quot;, tag + &quot;empty field flagged on blur&quot;);
+    await page.click(&quot;button[type=submit]&quot;);
+    check(await page.locator(&#x27;[aria-invalid=&quot;true&quot;]&#x27;).count() === 5, tag + &quot;empty form flags 5 fields&quot;);
+    await fits(&quot;with errors shown&quot;);
+    for (const bad of [&quot;abc@&quot;, &quot;12345&quot;]) {
+      await page.fill(&quot;#contact&quot;, bad); await page.click(&quot;button[type=submit]&quot;);
+      check(await page.getAttribute(&quot;#contact&quot;, &quot;aria-invalid&quot;) === &quot;true&quot;, tag + &quot;rejects contact &quot; + bad);
+    }
+    const requests = [];
+    page.on(&quot;request&quot;, (r) =&gt; requests.push(r.url()));
+    for (const good of [&quot;9000000000&quot;, &quot;asha@example.com&quot;]) {
+      await page.fill(&quot;#name&quot;, &quot;Asha Test&quot;); await page.fill(&quot;#contact&quot;, good);
+      await page.selectOption(&quot;#choice&quot;, &quot;V1&quot;); await page.selectOption(&quot;#level&quot;, &quot;Beginner&quot;);
+      await page.fill(&quot;#message&quot;, &quot;I want to learn &lt;b&gt;raags&lt;/b&gt;. &quot; + &quot;a&quot;.repeat(80));
+      await page.click(&quot;button[type=submit]&quot;);
+      check(await page.isVisible(&quot;#preview&quot;) &amp;&amp; (await page.textContent(&quot;#preview-list&quot;)).includes(good), tag + &quot;preview shows for &quot; + good);
+    }
+    check(await page.locator(&quot;#preview b&quot;).count() === 0, tag + &quot;typed markup is shown as text&quot;);
+    await fits(&quot;with preview shown&quot;);
+    check(requests.length === 0, tag + &quot;submitting sends no network request&quot;);
+    check(await page.evaluate(() =&gt; localStorage.length + sessionStorage.length) === 0, tag + &quot;nothing is stored&quot;);
+    check(errors.length === 0, tag + &quot;no JavaScript errors&quot;);
+    await page.close();
+  }
+  await browser.close();
+  console.log(passed + &quot; passed, &quot; + failed + &quot; failed&quot;);
+  process.exit(failed ? 1 : 0);
+})();
+</code></pre>
+</body></html>
